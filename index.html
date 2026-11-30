@@ -8,18 +8,25 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<nav class="top"><div class="wrap"><a class="brand" href="index.html">Don Sargent</a><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="contracting.html">Contracting</a></li></ul></div></nav>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Don Sargent</a><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a class="cta" href="contracting.html">Contracting</a></li></ul></div></nav>
 
-<header class="hero">
+<header class="home-hero">
   <div class="wrap">
-    <h1>Donald A. Sargent</h1>
-    <p class="role">Mechanical Design &amp; Manufacturing Engineer &nbsp;|&nbsp; CAD/PDM Systems &nbsp;|&nbsp; Engineering Data Automation</p>
-    <p class="lead">Forty years of designing parts, fixtures and tooling, and running the machines that make them. Today I also build the systems that keep a manufacturer&rsquo;s engineering data organized, connected and usable.</p>
-    <p class="meta">Northeast Ohio &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/donald-sargent-29577713" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/dasarge" target="_blank" rel="noopener">GitHub</a></p>
+    <div>
+      <h1>Donald A. Sargent</h1>
+      <p class="role">Mechanical Design &amp; Manufacturing Engineer &nbsp;|&nbsp; CAD/PDM Systems &nbsp;|&nbsp; Engineering Data Automation</p>
+      <p class="lead">Forty years of designing parts, fixtures and tooling, and programming the machines that make them. Today I also build the systems that keep a manufacturer&rsquo;s engineering data organized, connected and usable.</p>
+      <div class="btnrow">
+        <a class="btn lg light" href="portfolio.html">View my portfolio</a>
+        <a class="btn lg accent" href="contracting.html">Hire me for contract work</a>
+      </div>
+      <p class="meta">Northeast Ohio &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/donald-sargent-29577713" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/dasarge" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+    <img src="img/gcode.svg" alt="A CNC G-code program for milling a flange" width="560" height="420">
   </div>
 </header>
 
-<div class="stats">
+<div class="stats home-stats">
   <div class="stat"><b>40 yrs</b><span>design, tooling &amp; manufacturing</span></div>
   <div class="stat"><b>10</b><span>U.S. patents</span></div>
   <div class="stat"><b>CNC/CAM</b><span>mills &amp; lathes, GibbsCAM</span></div>
@@ -27,31 +34,39 @@
 </div>
 
 <main class="wrap">
-  <h2>Where would you like to start?</h2>
-  <div class="grid">
-    <article class="card path">
-      <span class="tag">For employers &amp; recruiters</span>
-      <h3>Engineering Portfolio</h3>
-      <p>Case studies from medical devices, aerospace, fixturing and CNC work, plus the data and automation systems I build inside an engineer-to-order manufacturer.</p>
-      <ul>
-        <li>Design case studies, including patented work</li>
-        <li>CAD migration, ERP and estimate-to-actual pipelines</li>
-        <li>The seven-step method I use on every problem</li>
-      </ul>
-      <div class="foot"><a class="btn" href="portfolio.html">View the portfolio</a></div>
-    </article>
+  <h2 class="section-title">Two ways to work with me</h2>
+  <p class="section-sub">Hiring for a role, or need a problem solved on contract?</p>
 
-    <article class="card path">
-      <span class="tag">For manufacturers</span>
-      <h3>Contract Engineering &middot; DASarge Inc</h3>
-      <p>Help for small and mid-size manufacturers whose job data is spread across spreadsheets, folders, CAD files and people, and who can&rsquo;t justify a six-figure ERP or PDM rollout.</p>
-      <ul>
-        <li>Engineering data consolidation and reporting</li>
-        <li>CAD/PDM administration and migration</li>
-        <li>Mechanical design, fixturing and CNC programming</li>
-      </ul>
-      <div class="foot"><a class="btn" href="contracting.html">See contract services</a></div>
-    </article>
+  <div class="doors">
+    <a class="door" href="portfolio.html">
+      <img src="img/model.svg" alt="3D solid model of a machined flange" width="600" height="420">
+      <div class="body">
+        <span class="who">For employers &amp; recruiters</span>
+        <h3>Engineering Portfolio</h3>
+        <p>Case studies from medical devices, aerospace, fixturing and CNC work, plus the data systems I build inside an engineer-to-order manufacturer.</p>
+        <ul>
+          <li>Design case studies, including patented work</li>
+          <li>CAD migration, ERP and estimate-to-actual pipelines</li>
+          <li>The seven-step method I use on every problem</li>
+        </ul>
+        <span class="btn lg go">View the portfolio &rarr;</span>
+      </div>
+    </a>
+
+    <a class="door contract" href="contracting.html">
+      <img src="img/dashboard.svg" alt="Job cost dashboard comparing estimate, budget and actual" width="600" height="420">
+      <div class="body">
+        <span class="who">For manufacturers</span>
+        <h3>Contract Engineering &middot; DASarge Inc</h3>
+        <p>For small and mid-size manufacturers whose job data is spread across spreadsheets, folders, CAD files and people, and who can&rsquo;t justify a six-figure ERP or PDM rollout.</p>
+        <ul>
+          <li>Engineering data consolidation and reporting</li>
+          <li>CAD/PDM administration and migration</li>
+          <li>Mechanical design, fixturing and CNC programming</li>
+        </ul>
+        <span class="btn lg accent go">See contract services &rarr;</span>
+      </div>
+    </a>
   </div>
 
   <h2>Patents</h2>

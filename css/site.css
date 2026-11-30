@@ -67,3 +67,42 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px}
   .grid,.grid.three{grid-template-columns:1fr}
   header.hero h1{font-size:28px}
 }
+
+/* ---- home page R2 ---- */
+:root{--accent:#c9822b;--accentdk:#a86a1f}
+nav.top ul a.cta{background:var(--accent);color:#fff;font-weight:600}
+nav.top ul a.cta:hover{background:var(--accentdk)}
+nav.top ul a.cta[aria-current="page"]{background:#fff;color:var(--accentdk)}
+.home-hero{background:linear-gradient(135deg,#1F3A5F 0%,#16294a 100%);color:#fff;padding:48px 24px 56px}
+.home-hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.home-hero h1{margin:0;font-size:38px;letter-spacing:.4px}
+.home-hero .role{margin:8px 0 0;font-size:17px;opacity:.9}
+.home-hero .lead{font-size:18px;margin:16px 0 22px;opacity:.95}
+.home-hero .meta{font-size:14px;opacity:.85;margin:18px 0 0}
+.home-hero .meta a{color:#fff}
+.home-hero img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.btn.lg{padding:13px 22px;font-size:16px;font-weight:600;border-radius:10px}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accentdk);opacity:1}
+.btn.light{background:#fff;color:var(--navy)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+a.door{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06);transition:transform .15s ease,box-shadow .15s ease}
+a.door:hover,a.door:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,58,95,.18)}
+a.door img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+a.door .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;border-top:6px solid var(--navy)}
+a.door.contract .body{border-top-color:var(--accent)}
+a.door .who{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:600}
+a.door h3{margin:6px 0 8px;font-size:24px;color:var(--navy)}
+a.door.contract h3{color:var(--accentdk)}
+a.door p{margin:0 0 14px;color:#3a4252}
+a.door ul{margin:0 0 18px;padding-left:18px;font-size:14px;color:#3a4252}
+a.door .go{margin-top:auto;align-self:flex-start}
+.section-title{font-size:26px;color:var(--navy);margin:40px 0 4px;text-align:center}
+.section-sub{color:var(--muted);text-align:center;margin:0 0 22px}
+.home-stats{margin-top:-28px}
+@media (max-width:860px){
+  .home-hero .wrap{grid-template-columns:1fr}
+  .doors{grid-template-columns:1fr}
+  .home-hero h1{font-size:30px}
+}

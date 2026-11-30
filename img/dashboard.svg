@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Job cost dashboard comparing estimate, budget and actual">
+<rect width="600" height="420" rx="14" fill="#f4f7fb"/>
+<rect width="600" height="40" rx="14" fill="#1F3A5F"/><rect y="26" width="600" height="14" fill="#1F3A5F"/>
+<text x="20" y="26" fill="#fff" font-family="Segoe UI,Arial" font-size="15" font-weight="600">Job Cost: Estimate vs Budget vs Actual</text>
+<rect x="20" y="56" width="176" height="70" rx="10" fill="#fff" stroke="#dfe4ec"/><rect x="20" y="56" width="6" height="70" rx="3" fill="#7f9cc2"/><text x="38" y="80" fill="#5b6474" font-family="Segoe UI,Arial" font-size="12">ESTIMATE</text><rect x="38" y="92" width="90" height="16" rx="4" fill="#7f9cc2" opacity=".85"/>
+<rect x="212" y="56" width="176" height="70" rx="10" fill="#fff" stroke="#dfe4ec"/><rect x="212" y="56" width="6" height="70" rx="3" fill="#1F3A5F"/><text x="230" y="80" fill="#5b6474" font-family="Segoe UI,Arial" font-size="12">BUDGET</text><rect x="230" y="92" width="102" height="16" rx="4" fill="#1F3A5F" opacity=".85"/>
+<rect x="404" y="56" width="176" height="70" rx="10" fill="#fff" stroke="#dfe4ec"/><rect x="404" y="56" width="6" height="70" rx="3" fill="#c9822b"/><text x="422" y="80" fill="#5b6474" font-family="Segoe UI,Arial" font-size="12">ACTUAL</text><rect x="422" y="92" width="114" height="16" rx="4" fill="#c9822b" opacity=".85"/>
+<rect x="20" y="140" width="368" height="262" rx="10" fill="#fff" stroke="#dfe4ec"/>
+<line x1="44" y1="370" x2="372" y2="370" stroke="#e8edf4"/>
+<line x1="44" y1="320" x2="372" y2="320" stroke="#e8edf4"/>
+<line x1="44" y1="270" x2="372" y2="270" stroke="#e8edf4"/>
+<line x1="44" y1="220" x2="372" y2="220" stroke="#e8edf4"/>
+<line x1="44" y1="170" x2="372" y2="170" stroke="#e8edf4"/>
+<rect x="56" y="220" width="11" height="150" rx="2" fill="#7f9cc2"/>
+<rect x="69" y="205" width="11" height="165" rx="2" fill="#1F3A5F"/>
+<rect x="82" y="212" width="11" height="158" rx="2" fill="#c9822b"/>
+<rect x="109" y="260" width="11" height="110" rx="2" fill="#7f9cc2"/>
+<rect x="122" y="252" width="11" height="118" rx="2" fill="#1F3A5F"/>
+<rect x="135" y="239" width="11" height="131" rx="2" fill="#c9822b"/>
+<rect x="162" y="180" width="11" height="190" rx="2" fill="#7f9cc2"/>
+<rect x="175" y="170" width="11" height="200" rx="2" fill="#1F3A5F"/>
+<rect x="188" y="184" width="11" height="186" rx="2" fill="#c9822b"/>
+<rect x="215" y="280" width="11" height="90" rx="2" fill="#7f9cc2"/>
+<rect x="228" y="274" width="11" height="96" rx="2" fill="#1F3A5F"/>
+<rect x="241" y="258" width="11" height="112" rx="2" fill="#c9822b"/>
+<rect x="268" y="210" width="11" height="160" rx="2" fill="#7f9cc2"/>
+<rect x="281" y="200" width="11" height="170" rx="2" fill="#1F3A5F"/>
+<rect x="294" y="204" width="11" height="166" rx="2" fill="#c9822b"/>
+<rect x="321" y="240" width="11" height="130" rx="2" fill="#7f9cc2"/>
+<rect x="334" y="230" width="11" height="140" rx="2" fill="#1F3A5F"/>
+<rect x="347" y="218" width="11" height="152" rx="2" fill="#c9822b"/>
+<rect x="402" y="140" width="178" height="124" rx="10" fill="#fff" stroke="#dfe4ec"/>
+<text x="416" y="162" fill="#5b6474" font-family="Segoe UI,Arial" font-size="12">VARIANCE TREND</text>
+<polyline points="416,236 440,222 464,228 488,206 512,212 536,194 564,200" fill="none" stroke="#2E6B3A" stroke-width="3" stroke-linejoin="round"/>
+<rect x="402" y="276" width="178" height="126" rx="10" fill="#fff" stroke="#dfe4ec"/>
+<text x="416" y="298" fill="#5b6474" font-family="Segoe UI,Arial" font-size="12">HOURS BY DEPT.</text>
+<rect x="416" y="312" width="130" height="12" rx="3" fill="#1F3A5F"/>
+<rect x="416" y="332" width="96" height="12" rx="3" fill="#7f9cc2"/>
+<rect x="416" y="352" width="70" height="12" rx="3" fill="#c9822b"/>
+<rect x="416" y="372" width="44" height="12" rx="3" fill="#2E6B3A"/>
+</svg>
