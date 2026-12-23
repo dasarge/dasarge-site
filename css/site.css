@@ -151,3 +151,8 @@ a.door .go{margin-top:auto;align-self:flex-start}
   .stat span{font-size:12px}
   main{padding:20px 16px 40px}
 }
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.card>.shot{margin-bottom:14px}
+a.door img.fit{aspect-ratio:600/380;object-fit:cover}
+.shot.tall{max-width:330px;justify-self:center}
+a.door img.all{object-fit:contain;background:#12223d}
