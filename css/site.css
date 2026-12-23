@@ -75,6 +75,12 @@ h2{font-size:19px;color:var(--navy);margin:28px 0 6px}
 .card h3{margin:4px 0 8px;font-size:18px}
 .card p{margin:0 0 12px;color:#3a4252;font-size:15px}
 .card ul{margin:0 0 14px;padding-left:18px;font-size:14px;color:#3a4252}
+.with-shot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.with-shot .txt{display:flex;flex-direction:column;align-self:stretch}
+.shot{margin:0}
+@media(max-width:760px){.with-shot{grid-template-columns:minmax(0,1fr);gap:18px}}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 .card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .path{border-top:5px solid var(--navy);padding:26px}
 .path h3{font-size:21px}
