@@ -18,6 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">Don Sargent</a><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html" aria-current="page">Portfolio</a></li><li><a class="cta" href="contracting.html">Contracting</a></li></ul></div></nav>
@@ -113,35 +114,44 @@
       </ul>
       <div class="foot"><a class="btn" href="one-setup-fixture.html">See it run in 3D</a><span style="font-size:13px;color:var(--muted)">Interactive</span></div>
       </div>
-      <figure class="shot"><a href="one-setup-fixture.html"><img src="img/one-setup-fixture.jpg" width="1200" height="750" loading="lazy" alt="Blue welded frame holding a round gear housing and its cover on a rotary table, with the mill spindle behind"></a><figcaption>Reconstructed from memory. The mill is a generic design.</figcaption></figure>
+      <figure class="shot"><a class="run" data-run="Run it in 3D" href="one-setup-fixture.html"><img src="img/one-setup-fixture.jpg" width="1200" height="750" loading="lazy" alt="Blue welded frame holding a round gear housing and its cover on a rotary table, with the mill spindle behind"></a><figcaption>Reconstructed from memory. The mill is a generic design.</figcaption></figure>
     </article>
 
     <article class="card with-shot" data-cat="design">
       <div class="txt">
       <span class="tag">Design &amp; manufacturing</span>
       <h3>Rotary Welding Fixture: Half the Cycle Time</h3>
-      <p>A dual-sided fixture for large crane boom heads at JLG Industries, built from equipment the shop already owned.</p>
+      <p>Two large crane boom heads load onto one rolling frame, one on each side. I designed it at JLG Industries from a weld positioner and a scissor lift the shop already owned.</p>
       <ul>
-        <li>Holds two boom heads, one on each side of the frame</li>
-        <li>Cycle time cut by about 50%</li>
-        <li>No new capital equipment</li>
+        <li>The heads balance each other, and the lift sits under the center of mass</li>
+        <li>The frame rolls each weld to an easy angle</li>
+        <li>The lift follows, so the weld stays at a standing height</li>
+        <li>The welder walks around to the second head. No bending, no step stool</li>
+        <li>Cycle time cut by about 50%, with no new capital equipment</li>
       </ul>
-      <p>The best fixture often already exists. It gets recombined, not purchased.</p>
+      <p>The same approach suits any heavy weldment with welds on more than one side. The best fixture often already exists. It gets recombined, not purchased.</p>
       <div class="foot"><a class="btn" href="img/welding-fixture-labeled.jpg" target="_blank" rel="noopener">See labeled view</a><span class="badge done">Completed work</span></div>
       </div>
-      <figure class="shot">
-        <a href="img/welding-fixture-labeled.jpg" target="_blank" rel="noopener"><img src="img/welding-fixture.jpg" width="1000" height="689" loading="lazy" alt="Rotary welding fixture on a weld positioner and scissor lift, holding two crane boom heads, one on each side of a box-section frame"></a>
-        <figcaption>The rotary welding fixture, holding two crane boom heads on a weld positioner and scissor lift. Representation, not the original CAD. Select the picture for a larger labeled view.</figcaption>
+      <figure class="shot weld" id="weld">
+        <div class="stage"><canvas aria-label="Interactive 3D model of the rolling weld fixture on a scissor lift, with a 6 foot welder"></canvas>
+          <div class="nums"><span>Welder <b>6 ft</b></span><span>Weld height <b data-h></b></span><span>Lift deck <b data-d></b></span><span>Roll <b data-r></b></span></div></div>
+        <p class="cap" data-cap aria-live="off">Rotary welding fixture on a weld positioner and scissor lift.</p>
+        <div class="ctl"><button type="button" data-play>Play</button><input type="range" data-bar min="0" max="1000" value="0" aria-label="Position in the welding sequence"></div>
+        <div data-stations></div>
+        <label>Roll it yourself <input type="range" data-roll min="-180" max="180" value="0"></label>
+        <figcaption>Drag to look around. The red line marks the center of mass. Illustration, not the original CAD: sizes, weights and the 44 in. working height for a 6 ft welder are approximate.</figcaption>
       </figure>
     </article>
 
     <article class="card" data-cat="design">
       <span class="tag">Design &amp; manufacturing</span>
-      <h3>LED Lighting: From CAD to Product</h3>
-      <p>Product design for LED lamps and outdoor fixtures: castings, lenses, seals, circuit board mounting and heat paths.</p>
+      <h3>Wireless LED Lighting: From CAD to Product</h3>
+      <p>Wirelessly controlled LED lamps and outdoor fixtures. I designed the castings, lenses, seals and heat paths, and packaged the antenna and receiver inside.</p>
       <div class="pair">
         <figure class="shot"><a href="img/led-par38-exploded.jpg" target="_blank" rel="noopener"><img src="img/led-par38-exploded.jpg" width="1100" height="1012" loading="lazy" alt="Exploded CAD view of an LED flood lamp: lens, LED holder, housing, driver board and screw base"></a><figcaption>PAR38 lamp, exploded CAD view.</figcaption></figure>
-        <figure class="shot"><a href="img/led-par38-photo.jpg" target="_blank" rel="noopener"><img src="img/led-par38-photo.jpg" width="548" height="456" loading="lazy" alt="The built LED lamp with its lens off, showing the driver board and LED in the ribbed housing"></a><figcaption>The built lamp, lens off.</figcaption></figure>
+        <figure class="shot lamp" id="lamp"><div class="pic"><img src="img/led-par38-photo.jpg" width="548" height="456" loading="lazy" alt="The built LED lamp with its lens off, showing the driver board and LED in the ribbed housing"><div class="dim"></div><div class="glow"></div>
+          <svg class="waves" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M22 36h.01" stroke-width="6"/><path d="M14 28a11 11 0 0 1 16 0"/><path d="M8 21a20 20 0 0 1 28 0"/><path d="M2.500 14a28 28 0 0 1 39 0"/></svg></div>
+          <label>Dim it <input type="range" min="0" max="100" value="60" aria-label="Lamp brightness"><output>60%</output></label><figcaption>The built lamp, lens off. The light is simulated.</figcaption></figure>
       </div>
       <figure class="shot"><a href="img/led-wallpack-photo.jpg" target="_blank" rel="noopener"><img src="img/led-wallpack-photo.jpg" width="1000" height="678" loading="lazy" alt="Bronze outdoor LED wall light with a ribbed clear lens"></a><figcaption>Outdoor LED wall pack.</figcaption></figure>
     </article>
@@ -179,9 +189,16 @@
         <li>Uncertain links wait for a person to decide</li>
         <li>One missing purchase order changes the answer</li>
       </ul>
-      <div class="foot"><a class="btn" href="follow-one-job.html">Try the demo</a><span style="font-size:13px;color:var(--muted)">Interactive, sample data</span></div>
+      <div class="foot"><a class="btn" href="follow-one-job.html">Open the full demo</a><span style="font-size:13px;color:var(--muted)">Interactive, sample data</span></div>
       </div>
-      <figure class="shot"><a href="follow-one-job.html"><img src="img/follow-one-job.png" width="1240" height="660" loading="lazy" alt="Thirteen job files linked by lines to job 4172, which feeds an estimate, budget and actual dashboard"></a><figcaption>Simulated dashboard. The job, files and costs are made up.</figcaption></figure>
+      <figure class="shot"><div class="live" id="job">
+        <p class="big" data-big aria-live="polite">$1,655 under budget</p><p class="sub" data-sub></p>
+        <div class="r"><span>PO 8810, drive and motor</span><code>4172</code><span>$9,600</span></div>
+        <div class="r"><span>PO 8814, belt</span><code>4172-A</code><span>$6,250</span></div>
+        <div class="r ask" data-po><span>PO 8829, rollers</span><code>(blank)</code><span>$3,480</span></div>
+        <div class="bars"><div><span>Budget</span><i style="background:#8fb0dc" data-b></i><span>$47,210</span></div><div><span>Actual</span><i style="background:#c9822b" data-a></i><span data-av></span></div></div>
+        <p class="q" data-q></p><div class="do"><button type="button" class="go" data-yes>Yes, link it</button></div>
+      </div><figcaption>Try it here. The job, files and costs are made up. The full demo has all 13 files.</figcaption></figure>
     </article>
 
     <article class="card with-shot" data-cat="data">
@@ -196,7 +213,7 @@
       </ul>
       <div class="foot"><a class="btn" href="maps/household-map.html">Open the map</a><span style="font-size:13px;color:var(--muted)">Interactive, fictional data</span></div>
       </div>
-      <figure class="shot"><a href="maps/household-map.html"><img src="img/household-map.jpg" width="878" height="640" loading="lazy" alt="Map of colored dots, one per household, inside distance rings from 5 to 30 miles"></a><figcaption>Each dot is one made-up household, colored by type. Streets appear when you open the map.</figcaption></figure>
+      <figure class="shot"><a class="run" data-run="Open the map" href="maps/household-map.html"><img src="img/household-map.jpg" width="878" height="640" loading="lazy" alt="Map of colored dots, one per household, inside distance rings from 5 to 30 miles"></a><figcaption>Each dot is one made-up household, colored by type. Streets appear when you open the map.</figcaption></figure>
     </article>
 
     <article class="card" data-cat="data">
@@ -248,6 +265,28 @@
       });
     });
   })();
+</script>
+<script type="module" src="js/weld-fixture.js"></script>
+<script>
+{
+  // Follow One Job, short version
+  const J = document.getElementById('job'), $ = a => J.querySelector('[data-' + a + ']'), usd = n => '$' + n.toLocaleString('en-US');
+  let on = false;
+  const draw = () => {
+    const act = 45555 + (on ? 3480 : 0), d = act - 47210;
+    $('big').textContent = usd(Math.abs(d)) + (d > 0 ? ' over budget' : ' under budget');
+    $('sub').textContent = on ? 'Job 4172, with every purchase order linked.' : 'Job 4172, 40 ft belt conveyor. One purchase order has no job number.';
+    $('po').className = 'r ' + (on ? 'in' : 'ask'); $('po').querySelector('code').textContent = on ? '4172' : '(blank)';
+    $('b').style.width = 47210 / 520 + '%'; $('a').style.width = act / 520 + '%'; $('av').textContent = usd(act);
+    $('q').textContent = on ? 'One blank field hid a loss.' : 'All 6 part numbers on PO 8829 match this job. Does it belong here?';
+    $('yes').textContent = on ? 'Undo' : 'Yes, link it';
+  };
+  $('yes').onclick = () => { on = !on; draw() }; draw();
+  // lamp dimmer
+  const L = document.getElementById('lamp'), i = L.querySelector('input');
+  const dim = () => { const v = i.value / 100; L.querySelector('.glow').style.opacity = v; L.querySelector('.dim').style.opacity = .62 * (1 - v); L.querySelector('output').textContent = i.value + '%'; L.querySelector('.waves').style.opacity = .45 + .55 * v };
+  i.oninput = dim; dim();
+}
 </script>
 </body>
 </html>
