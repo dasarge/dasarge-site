@@ -203,4 +203,4 @@ a.door img.all{object-fit:contain;background:#12223d}
 .valve button{font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 20px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 .valve button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .valve button.pp{border-color:var(--line)}
-@media(max-width:760px){.valve{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.valve .say{min-height:100px}}
+@media(max-width:760px){.valve{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.valve .say{min-height:124px}}
