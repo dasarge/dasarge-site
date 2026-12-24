@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-setup machining fixture in 3D | Don Sargent</title>
+<meta name="description" content="Interactive 3D reconstruction of a 4-axis fixture that machined a gearbox housing and its cover in one setup. Play the cycle, turn the model, or move each axis yourself.">
+<meta name="author" content="Donald A. Sargent">
+<link rel="canonical" href="https://www.dsarge.com/one-setup-fixture.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Don Sargent">
+<meta property="og:title" content="One-setup machining fixture in 3D">
+<meta property="og:description" content="Interactive 3D reconstruction of a 4-axis fixture that machined a gearbox housing and its cover in one setup. Play the cycle, turn the model, or move each axis yourself.">
+<meta property="og:url" content="https://www.dsarge.com/one-setup-fixture.html">
+<meta property="og:image" content="https://www.dsarge.com/img/one-setup-fixture.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<style>
+main{padding:0}main .in{max-width:1200px;margin:0 auto;padding:0 20px}
+.demo{background:#12223d;color:#fff;padding:26px 0 28px}
+.demo h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;color:#fff;text-wrap:balance}.demo p{color:#dbe4f0;margin:0 0 6px;max-width:74ch}
+#view{position:relative;height:min(62vh,600px);min-height:380px;margin-top:14px;border-radius:12px;overflow:hidden;background:#e9edf3 url(img/one-setup-fixture.jpg) center/cover}
+#gl{display:block;width:100%;height:100%;opacity:0;touch-action:pan-y}#view.ready #gl{opacity:1}
+#msg{display:none;position:absolute;inset:auto 0 0;background:#12223de0;color:#fff;padding:10px 16px}#view.no3d #msg{display:block}
+.look{position:absolute;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+main button{font:600 15px "Segoe UI",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #6d83a5;background:#1b355c;color:#fff;cursor:pointer}
+main button:focus-visible,main input:focus-visible{outline:3px solid #c9822b;outline-offset:2px}
+#play{background:#c9822b;border-color:#c9822b;color:#10182a;min-width:128px}
+.run{display:flex;gap:14px;align-items:center;margin-top:12px}.run input{flex:1}
+input[type=range]{width:100%;height:32px;accent-color:#c9822b;margin:0}
+.demo #cap{font-size:18px;font-weight:600;color:#fff;margin:10px 0 0;min-height:1.6em;max-width:none}
+.axes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}.axes label{display:block;font-size:15px}.axes b{display:flex;justify-content:space-between;font-weight:600}.axes b span:last-child{font-variant-numeric:tabular-nums;color:#f3c98d}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:30px 0 6px}.facts strong{display:block;font-size:30px;line-height:1.1;color:#1f3a5f}.facts p{margin:6px 0 0}
+.how h2{font-size:22px;color:#1f3a5f;margin:18px 0 8px}.how p,.how li{max-width:74ch}.note{border-top:1px solid #dfe4ec;margin-top:22px;padding:16px 0 32px;color:#5b6474;font-size:15px}
+@media(max-width:760px){.axes{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr);gap:16px}#view{height:440px}main .look button{padding:0 10px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Don Sargent</a><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a class="cta" href="contracting.html">Contracting</a></li></ul></div></nav>
+<main>
+<section class="demo"><div class="in">
+  <h1>Both halves of a gearbox, machined in one setup</h1>
+  <p>The housing and its cover hang side by side on an open frame. The spindle cuts the front faces, the table turns 180&deg;, and the spindle reaches the backs through the frame.</p>
+  <div id="view"><canvas id="gl" aria-label="Interactive 3D model of the fixture on a horizontal 4-axis mill"></canvas>
+    <div class="look"><button data-view="fixture">Fixture</button><button data-view="cut">At the cutter</button><button data-view="mill">Whole machine</button></div>
+    <div id="msg">The 3D view couldn&rsquo;t load in this browser. This picture shows the fixture on the mill.</div></div>
+  <p id="cap" aria-live="polite">Loading the 3D model&hellip;</p>
+  <div class="run"><button id="play">Play</button><input type="range" id="bar" min="0" max="1000" value="0" aria-label="Position in the machining cycle"></div>
+  <div class="axes">
+    <label><b><span>X column</span><span id="axv"></span></b><input type="range" id="ax" min="-508" max="508" step="1"></label>
+    <label><b><span>Y head</span><span id="ayv"></span></b><input type="range" id="ay" min="-152" max="609" step="1"></label>
+    <label><b><span>Z table</span><span id="azv"></span></b><input type="range" id="az" min="-101" max="660" step="1"></label>
+    <label><b><span>B rotation</span><span id="abv"></span></b><input type="range" id="ab" min="-180" max="180" step="1"></label>
+  </div>
+  <p style="margin-top:10px"><small>Drag the model to turn it. Move any slider to run the machine by hand.</small></p>
+</div></section>
+<div class="in">
+  <section class="facts">
+    <div><strong>1 setup</strong><p>A housing and its matching cover came off the machine as a set.</p></div>
+    <div><strong>45 minutes</strong><p>One cycle covered both parts, front and back.</p></div>
+    <div><strong>Less waiting</strong><p>No stacks of half-finished housings or covers sitting between operations.</p></div>
+  </section>
+  <section class="how">
+    <h2>Why the frame is open</h2>
+    <p>A solid tombstone would have hidden the back of each casting. A welded tube frame, two uprights and a crossbar, holds each part by its edges and leaves the middle clear. Gussets stiffen the uprights so the frame resists vibration while cutting.</p>
+    <h2>Why one setup matters</h2>
+    <p>Every time a part is moved to another fixture, it has to be located again, and small errors creep in. Here the castings are located once, and the table does the turning.</p>
+  </section>
+  <p class="note">This is a reconstruction from memory, made for illustration. The fixture idea, the frame, the part size and the results are from the original job at CAMP. The mill is a generic design, and the casting details, clamps and exact sizes are approximate. The animation is sped up and shows only part of the work. Not for manufacture.</p>
+</div>
+</main>
+<footer>&copy; DASarge Inc &nbsp;·&nbsp; <a href="portfolio.html">Portfolio</a> &nbsp;·&nbsp; <a href="contracting.html">Contracting</a></footer>
+<script type="module" src="js/one-setup.js"></script>
+</body>
+</html>

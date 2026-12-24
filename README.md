@@ -5,6 +5,7 @@ Static portfolio site for Donald A. Sargent, served by GitHub Pages at https://w
 - `index.html` — home page (links to portfolio and contracting)
 - `portfolio.html` — filterable work samples
 - `follow-one-job.html` — interactive job-data demo (sample data)
+- `one-setup-fixture.html` — interactive 3D fixture (`js/one-setup.js`, `models/`, three.js in `js/vendor/`)
 - `id-plates.html` — ID plate engraving case study
 - `contracting.html` — DASarge Inc contract services
 - `css/site.css` — shared styles
