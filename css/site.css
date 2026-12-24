@@ -191,3 +191,16 @@ a.door img.all{object-fit:contain;background:#12223d}
 .pats b{font-size:14px;line-height:1.3;color:var(--navy)}
 .pats span{font-size:13px;color:var(--muted);margin-top:auto;padding-top:4px}
 @media(max-width:860px){.pats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* valve animation, home page */
+.valve{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 28px;margin-top:20px}
+.valve svg{display:block;width:100%;height:auto;max-height:480px}
+.valve h3{margin:0 0 8px;font-size:24px;color:var(--navy)}
+.valve p{margin:0 0 16px;color:#3a4252}
+.valve .say{min-height:78px}
+.valve .fine{font-size:13px;color:var(--muted);margin:0}
+.valve .ctl{display:flex;gap:10px;margin-bottom:16px}
+.valve button{font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 20px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.valve button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.valve button.pp{border-color:var(--line)}
+@media(max-width:760px){.valve{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.valve .say{min-height:100px}}
